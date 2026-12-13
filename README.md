@@ -39,8 +39,12 @@
 
 ## 兼容性 / 支持的 DSH 版本
 
-- **实测版本**：DSH `0.2.2-rc.1`（Desktop 与 Web 共用同一套插件接口），Node `>=22`
-- **声明范围**：`engines.dsh: >=0.2.2-rc.1` —— dshmarket 插件市场按 `package.json` 的 `engines.dsh` 判定宿主兼容性；宿主启动时也用同一个范围决定是否加载本插件（范围不满足会被静默跳过）
+- **实测版本**：DSH `0.2.2-rc.1` 与 `0.3.0-rc.1`（Desktop 与 Web 共用同一套插件接口），Node `>=22`
+- **声明范围**：`engines.dsh: >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` —— dshmarket 插件市场按 `package.json` 的 `engines.dsh` 判定宿主兼容性；宿主启动时也用同一个范围决定是否加载本插件（范围不满足会被静默跳过）。0.3.x 从实测过的 `0.3.0-rc.1` 起放行，未验证的 `0.3.0-alpha.*` 与 `0.4+` 不放行
+- **0.3.0 核对结论**：
+  - 宿主端 `webServer.register`（`kind: 'prefix'`）签名未变；0.3.0 起路由默认 `auth: 'required'`，页面同源请求会带凭据，Desktop 由主进程附加 `dsh-desktop-session`，因此无需显式声明 `auth`
+  - 插槽 `conversation.input.left` 仍是 `kind: list` / `scope: session`，`ctx.slots.inject` / `ctx.slots.register` 用法未变
+  - `window.__ModuleLoader__.load({ id, factory })` 仍是前端 bundle 的加载形式，`dsh.client` 清单与 `cordis.patch.yml` 的 `insert` 补丁格式未变
 - **用到的宿主能力**（据此可自行判断其他 DSH 版本是否可用）：
   - 宿主端：`webServer.register`（`kind: 'prefix'`）、`ctx.effect`
   - 客户端：`window.__ModuleLoader__.load`、`ctx.slots.inject` / `ctx.slots.register`，槽位 `conversation.input.left`（`kind: list`，`scope: session`）
@@ -155,6 +159,7 @@ only accepts loopback POSTs and rejects cross-site requests.
 
 Install: `dsh plugin --profile <profile> add github:SiriusWJ/dsh-screenshot-button`
 
-Compatibility: tested on DSH `0.2.2-rc.1`, declared as `engines.dsh >=0.2.2-rc.1`.
+Compatibility: tested on DSH `0.2.2-rc.1` and `0.3.0-rc.1`, declared as
+`engines.dsh >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`.
 
 </details>
