@@ -1,6 +1,6 @@
 {
   "name": "dsh-screenshot-button",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DSH 输入面板截图按钮：点击调用系统自带截图工具（Windows 截图工具 / macOS screencapture / Linux），截图后按 Ctrl+V 直接粘贴进输入框。",
   "type": "module",
   "main": "lib/index.js",
@@ -27,7 +27,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || ^0.4.0-alpha.1"
   },
   "exports": {
     ".": "./lib/index.js",
