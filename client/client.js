@@ -108,7 +108,9 @@ window.__ModuleLoader__.load({
     }
 
     /** 截图按钮：点击后请求宿主调起系统截图工具。 */
-    function ScreenshotButton() {
+    function ScreenshotButton({ useDocumentPortal = () => React.Fragment }) {
+      // Docked composers contain fixed descendants. Older hosts render inline.
+      const Portal = useDocumentPortal()
       const [busy, setBusy] = React.useState(false)
       const [toast, setToast] = React.useState(null)
       const timerRef = React.useRef(0)
@@ -178,7 +180,9 @@ window.__ModuleLoader__.load({
           },
           h(IconCamera),
         ),
-        toast ? h('div', { className: 'dshsb-toast', 'data-error': toast.error ? 'true' : 'false', role: 'status' }, toast.text) : null,
+        toast ? h(Portal, null,
+          h('div', { className: 'dshsb-toast', 'data-error': toast.error ? 'true' : 'false', role: 'status' }, toast.text),
+        ) : null,
       )
     }
 

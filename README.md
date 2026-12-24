@@ -41,6 +41,7 @@
 
 - **实测版本**：DSH `0.2.2-rc.1` 与 `0.3.0-rc.1`（Desktop 与 Web 共用同一套插件接口），Node `>=22`
 - **声明范围**：`engines.dsh: >=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || ^0.4.0-alpha.1`。插件 0.2.2 起支持 DSH 0.4，仍通过输入框插槽和本机受保护路由调用系统截图工具，不依赖 Computer Use。
+- 从 0.2.3 起，截图提示使用 `useDocumentPortal`，避免被停靠的输入框裁剪；旧版宿主继续内联显示。
 - **0.3.0 核对结论**：
   - 宿主端 `webServer.register`（`kind: 'prefix'`）签名未变；0.3.0 起路由默认 `auth: 'required'`，页面同源请求会带凭据，Desktop 由主进程附加 `dsh-desktop-session`，因此无需显式声明 `auth`
   - 插槽 `conversation.input.left` 仍是 `kind: list` / `scope: session`，`ctx.slots.inject` / `ctx.slots.register` 用法未变

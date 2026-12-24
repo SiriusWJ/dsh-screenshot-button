@@ -143,4 +143,16 @@ test('client: registers the composer button into conversation.input.left', async
   assert.equal(button.props.disabled, false)
   assert.equal(typeof button.props.onClick, 'function')
   assert.ok(styleTags.length > 0, 'styles were not injected')
+
+  // A fixed toast must escape the docked composer, but not the button itself.
+  react.Fragment = Symbol('fragment')
+  react.useState = (initial) => [initial === null ? { text: 'ready' } : initial, () => {}]
+  const DocumentPortal = () => null
+  for (const [props, wrapper] of [[{ useDocumentPortal: () => DocumentPortal }, DocumentPortal], [{}, react.Fragment]]) {
+    const [control, toast] = registered.component(props).children
+    assert.equal(control.type, 'button')
+    assert.equal(toast.type, wrapper)
+    assert.equal(toast.children[0].props.role, 'status')
+    assert.equal(toast.children[0].children[0], 'ready')
+  }
 })
